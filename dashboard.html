@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dashboard.css">
+  <title>QuotaNest · 供应商额度</title>
+</head>
+<body>
+  <div id="dashboard">
+    <aside class="sidebar">
+      <div class="workspace-brand"><span class="workspace-mark"><img src="magpie.svg" alt=""></span><strong>QuotaNest</strong></div>
+      <nav class="side-nav" aria-label="主导航">
+        <button class="nav-item active" data-page="overview" aria-current="page"><span class="nav-icon" data-icon="overview"></span><span>额度总览</span></button>
+        <button class="nav-item" data-page="suppliers"><span class="nav-icon" data-icon="suppliers"></span><span>账户明细</span><span id="nav-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon" data-icon="settings"></span><span>设置</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="open-widget" class="widget-launch"><span data-icon="window"></span>显示桌面小窗</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div class="page-header-main">
+          <div class="page-title-row"><h1 id="page-title">额度总览</h1><span class="header-connection"><i id="header-dot" class="status-dot"></i><span id="header-state">正在连接</span></span></div>
+          <div class="page-description-row"><span id="updated-at" class="updated-at">尚未同步</span></div>
+        </div>
+        <div class="header-actions">
+          <span id="key-badge" class="key-badge"><span data-icon="shield"></span><span id="key-state">密钥未配置</span></span>
+          <a id="open-magpie" class="web-console-link" hidden>Magpie 网页<span data-icon="externalLink"></span></a>
+          <div id="refresh-controls" class="refresh-controls">
+            <button id="refresh-all" class="refresh-button" type="button" aria-label="刷新额度" title="刷新额度" aria-busy="false"><span data-icon="refresh"></span></button>
+            <button id="poll-toggle" class="poll-toggle" type="button" aria-label="额度自动刷新间隔" aria-haspopup="listbox" aria-controls="poll-menu" aria-expanded="false"><span id="poll-label">5 秒</span><span data-icon="chevronDown"></span></button>
+            <div id="poll-menu" class="poll-menu" role="listbox" aria-label="刷新周期" hidden>
+              <div class="poll-menu-heading" aria-hidden="true">刷新周期</div>
+              <div id="poll-options"></div>
+            </div>
+          </div>
+        </div>
+        <div class="titlebar-controls" role="group" aria-label="窗口操作">
+          <button type="button" data-window-action="minimize" aria-label="最小化" title="最小化"><span data-icon="minimize"></span></button>
+          <button id="maximize-window" type="button" data-window-action="maximize" aria-label="最大化" title="最大化"><span data-icon="maximize"></span></button>
+          <button type="button" data-window-action="close" aria-label="关闭到托盘" title="关闭到托盘"><span data-icon="close"></span></button>
+        </div>
+      </header>
+      <div id="preference-error" class="preference-error" role="alert" hidden><span id="preference-error-message"></span><button id="retry-preferences" type="button">重试</button></div>
+      <p id="external-open-error" class="external-open-error" role="alert" hidden></p>
+      <section id="dashboard-view" class="dashboard-view" aria-live="polite"></section>
+    </main>
+  </div>
+  <script src="parser.js"></script>
+  <script src="icons.js"></script>
+  <script src="ui.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

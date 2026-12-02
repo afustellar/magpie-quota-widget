@@ -1,0 +1,40 @@
+node_modules/
+dist/
+release/
+npm-debug.log*
+
+# Local configuration and credentials
+/config.json
+/user-data/
+/userdata/
+/magpie-quota-widget/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data and logs
+.tray-probe-data/
+*.log
+/applog.txt
+/probe.txt
+/tray-unsigned-probe.exe
+
+# Local verification and design tools
+/test/
+/tests/
+*.test.js
+*.spec.js
+/coverage/
+/.local-tools/
+/design/
+/design-system/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

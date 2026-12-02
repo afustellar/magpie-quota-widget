@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="tray-menu.css">
+  <title>QuotaNest · 托盘菜单</title>
+</head>
+<body>
+  <nav id="tray-menu" aria-label="QuotaNest 托盘菜单">
+    <button type="button" data-command="toggle-widget"><span class="menu-icon" data-icon="window"></span><span id="widget-label">显示桌面小窗</span></button>
+    <button type="button" data-command="settings"><span class="menu-icon" data-icon="settings"></span><span>设置</span></button>
+    <hr>
+    <button type="button" data-command="quit"><span class="menu-icon" data-icon="exit"></span><span>退出 QuotaNest</span></button>
+  </nav>
+  <script src="icons.js"></script>
+  <script src="tray-menu.js"></script>
+</body>
+</html>

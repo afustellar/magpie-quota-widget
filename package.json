@@ -1,0 +1,80 @@
+{
+  "name": "quotanest-widget",
+  "productName": "QuotaNest",
+  "version": "1.0.16",
+  "description": "QuotaNest · Magpie Web AI 额度桌面看板",
+  "author": "afustellar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afustellar/magpie-quota-widget.git"
+  },
+  "homepage": "https://github.com/afustellar/magpie-quota-widget#readme",
+  "main": "main.js",
+  "desktopName": "com.quotanest.widget.desktop",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node start.js",
+    "dist:win": "node build-win.js",
+    "dist:linux": "node build-linux.js"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "tar": "8.0.5"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.10": "11.0.10",
+    "tar@>=7.0.0 <8.0.0": "7.5.24"
+  },
+  "build": {
+    "appId": "com.quotanest.widget",
+    "productName": "QuotaNest",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "parser.js",
+      "icons.js",
+      "ui.js",
+      "renderer.js",
+      "dashboard.js",
+      "tray-actions.js",
+      "platform-support.js",
+      "tray-menu.js",
+      "index.html",
+      "dashboard.html",
+      "tray-menu.html",
+      "styles.css",
+      "dashboard.css",
+      "tray-menu.css",
+      "magpie.png",
+      "magpie.svg",
+      "tray.png",
+      "openai-blossom.svg"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "magpie.svg",
+      "signExecutable": false,
+      "artifactName": "QuotaNest-Setup-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": "dir",
+      "executableName": "quotanest",
+      "category": "Utility",
+      "icon": "magpie.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
